@@ -1,17 +1,29 @@
 /* Shared look for the privacy and account-deletion pages; matches the home page. */
+@font-face {
+  font-family: Inter;
+  src: url(fonts/inter.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
-  color-scheme: light;
-  --bg: #fff;
-  --card: #eef4ff;
-  --border: #d5dcea;
-  --line: #d5dcea;
-  --text: #141414;
-  --text-2: #4a4f5c;
-  --text-3: #596174;
-  --blue: #1c50d8;
-  --blue-2: #0d1f56;
-  --blue-soft: #dbe7ff;
-  --nav-h: 4.5rem;
+  color-scheme: dark;
+  --bg: #0b1120;
+  --bg-2: #0e1628;
+  --card: #141c2b;
+  --surface: #1b2436;
+  --border: #27324a;
+  --line: rgba(148, 163, 184, 0.12);
+  --text: #f1f5f9;
+  --text-2: #a3b1c6;
+  --text-3: #93a1b7;
+  --blue: #3b82f6;
+  --blue-2: #2563eb;
+  --blue-soft: rgba(59, 130, 246, 0.14);
+  --cyan: #22d3ee;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --danger: #f87171;
+  --nav-h: 4rem;
 }
 
 *,
@@ -27,7 +39,7 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.7;
@@ -35,7 +47,7 @@ body {
 }
 
 a {
-  color: var(--blue);
+  color: #60a5fa;
   text-decoration: none;
 }
 
@@ -63,7 +75,7 @@ a:focus-visible {
   width: 1.6rem;
   height: 0.2rem;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--blue), #ffd9a3);
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
 }
 
 /* Nav */
@@ -74,7 +86,7 @@ a:focus-visible {
   height: var(--nav-h);
   display: flex;
   align-items: center;
-  background: #fff;
+  background: rgba(11, 17, 32, 0.97);
   border-bottom: 1px solid var(--line);
 }
 
@@ -111,21 +123,28 @@ a:focus-visible {
   justify-content: center;
   gap: 0.55rem;
   padding: 0.85rem 1.4rem;
-  border-radius: 6px;
-  font-size: 1rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
   font-weight: 600;
   color: #fff;
-  background: var(--blue);
-  transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+  background: var(--blue-2);
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.35);
+  transition: background-color 0.2s var(--ease), box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
 }
 
-.btn:hover {
-  background: var(--blue-2);
+.btn:hover,
+.btn:focus-visible {
+  background: #1d4ed8;
   text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.btn:focus-visible {
+  border-radius: 999px;
 }
 
 .btn:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 .btn.small {
@@ -140,8 +159,9 @@ a:focus-visible {
   color: var(--text);
 }
 
-.btn.ghost:hover {
-  background: var(--card);
+.btn.ghost:hover,
+.btn.ghost:focus-visible {
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .btn svg {
@@ -157,6 +177,13 @@ a:focus-visible {
   border-bottom: 1px solid var(--line);
 }
 
+.page-head::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(50rem 22rem at 50% 120%, rgba(59, 130, 246, 0.28), transparent 65%);
+  pointer-events: none;
+}
 
 .page-head .wrap {
   position: relative;
@@ -171,7 +198,7 @@ a:focus-visible {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--blue);
+  color: #60a5fa;
 }
 
 h1 {
@@ -222,7 +249,7 @@ h1 {
 
 .doc p,
 .doc li {
-  color: #33384a;
+  color: #cbd5e1;
 }
 
 .doc p {
@@ -240,7 +267,7 @@ h1 {
 }
 
 .doc li::marker {
-  color: var(--blue);
+  color: #60a5fa;
 }
 
 .doc strong {
@@ -302,7 +329,7 @@ h1 {
   padding: 1.2rem 1.25rem;
   border-radius: 1rem;
   border: 1px solid rgba(59, 130, 246, 0.35);
-  background: var(--card);
+  background: linear-gradient(160deg, rgba(59, 130, 246, 0.12), var(--card) 70%);
 }
 
 .promise strong {
@@ -324,12 +351,12 @@ h1 {
   border-radius: 1rem;
   border: 1px solid var(--border);
   background: var(--card);
-  color: #33384a;
+  color: #cbd5e1;
 }
 
 .note.warn {
   border-color: rgba(248, 113, 113, 0.35);
-  background: #fff1ef;
+  background: linear-gradient(160deg, rgba(248, 113, 113, 0.08), var(--card) 70%);
 }
 
 /* Steps (account deletion) */
@@ -346,7 +373,8 @@ h1 {
 
 .option.primary {
   border-color: rgba(59, 130, 246, 0.45);
-  background: var(--card);
+  background: linear-gradient(160deg, rgba(59, 130, 246, 0.12), var(--card) 60%);
+  box-shadow: 0 30px 70px -35px rgba(59, 130, 246, 0.55);
 }
 
 .option-label {
@@ -358,7 +386,7 @@ h1 {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--blue);
+  color: #93c5fd;
   background: var(--blue-soft);
 }
 
@@ -366,7 +394,7 @@ h1 {
   margin-bottom: 1rem;
 }
 
-.steps {
+.doc .steps {
   list-style: none;
   counter-reset: step;
   margin: 0 0 1.25rem;
@@ -396,7 +424,7 @@ h1 {
   place-items: center;
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--blue);
+  color: #93c5fd;
   border: 1.5px solid var(--blue);
 }
 
@@ -436,7 +464,16 @@ footer .wrap {
   color: var(--text);
 }
 
-/* The home page's blue sky carries through to these pages' headers. */
-.page-head { background: linear-gradient(#1c50d8, #3f83f5); color: #fff; border-bottom: 0; }
-.page-head .intro, .page-head .meta { color: #fff; }
-.eyebrow { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Links inside text are underlined, so colour is not the only clue. */
+.doc p a,
+.doc li a,
+.small-print a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

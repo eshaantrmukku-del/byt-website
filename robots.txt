@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://byt.busymintstudio.com/sitemap.xml
+Sitemap: https://buildyourtomorrow.app/sitemap.xml

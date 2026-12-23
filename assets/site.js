@@ -1,126 +1,119 @@
 {
-  // Steps in the hero: the ones already built, then the ones still to come.
-  const NS = 'http://www.w3.org/2000/svg';
-  const steps = document.getElementById('steps');
-  const add = (attrs) => {
-    const r = document.createElementNS(NS, 'rect');
-    for (const k in attrs) r.setAttribute(k, attrs[k]);
-    steps.append(r);
-  };
-  const W = 56;
-  for (let i = 0; i < 9; i++) {
-    const x = 712 + i * W, y = 862 - i * 32;
-    add({ x, y, width: W + 1, height: 900 - y, fill: 'url(#stair)' });
-    add({ x, y, width: W + 1, height: 6, fill: '#ffd9a3' });
-  }
-  for (let i = 9; i < 13; i++) {
-    add({ x: 712 + i * W + 5, y: 862 - i * 32, width: W - 9, height: 26, rx: 3, fill: 'none', stroke: '#1c50d8', 'stroke-width': 3, 'stroke-dasharray': '7 7', opacity: 1 - (i - 9) * 0.2 });
-  }
+  const root = document.documentElement;
+  const $ = (id) => document.getElementById(id);
+  const $$ = (sel, from = document) => [...from.querySelectorAll(sel)];
+  const clamp = (n) => Math.min(1, Math.max(0, n));
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Three questions that become a booking message. Nothing leaves the page until it's sent.
-  const EMAIL = 'venkatareddy.mukku@gmail.com';
-  const FIRST = {
-    Business: 'What would you love your business to look like a year from now?',
-    Career: 'What would your work look like if it really fitted you?',
-    Leadership: 'What do you want people to say about being led by you?',
-    'Something else': 'What do you keep coming back to?',
-  };
-  const panel = document.getElementById('panel');
-  const state = { step: 0, topic: '', answers: ['', '', ''], name: '', times: '' };
-  const questions = () => [FIRST[state.topic], 'What’s important to you about that?', 'What’s in the way right now?'];
+  // Sections rise into place once, the first time they are seen.
+  const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    seen.unobserve(e.target);
+  }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.reveal').forEach((el) => seen.observe(el));
 
-  const el = (tag, props = {}, ...kids) => {
-    const n = Object.assign(document.createElement(tag), props);
-    n.append(...kids);
-    return n;
-  };
-  const button = (text, className, onclick) => el('button', { type: 'button', className, onclick }, text);
-
-  const letter = () => {
-    const lines = ['Hi Venkata,', '', `I'd like to book a coaching session. Topic: ${state.topic.toLowerCase()}.`, ''];
-    questions().forEach((q, i) => {
-      const a = state.answers[i].trim();
-      if (a) lines.push(q, a, '');
+  // App recordings. They play only on screen, and the visitor's own Pause always wins.
+  // The first waits until the page has settled, so it never slows the page down.
+  const settled = new Promise((done) => {
+    const after = () => setTimeout(done, 1500);
+    if (document.readyState === 'complete') after();
+    else addEventListener('load', after, { once: true });
+  });
+  $$('.clip').forEach((phone) => {
+    const video = phone.querySelector('video');
+    const button = phone.closest('figure, article').querySelector('.clip-btn');
+    const once = 'once' in phone.dataset;
+    let wanted = !calm.matches && !navigator.connection?.saveData;
+    let visible = false;
+    const label = () => {
+      button.textContent = !video.paused ? 'Pause' : video.ended ? 'Play again' : 'Play';
+      button.setAttribute('aria-label', `${button.textContent} the app recording`);
+    };
+    const sync = () => {
+      if (wanted && visible) video.play().catch(() => {});
+      else video.pause();
+    };
+    video.addEventListener('playing', () => phone.classList.add('playing'));
+    ['play', 'pause', 'ended'].forEach((type) => video.addEventListener(type, label));
+    if (once) video.addEventListener('ended', () => { wanted = false; });
+    button.addEventListener('click', () => { 
+      wanted = video.paused;
+      visible = true;
+      sync();
+      // The button can sit above a recording that is still below the fold: bring it into view.
+      const box = (phone.closest('.crop') || phone).getBoundingClientRect();
+      if (wanted && (box.top > innerHeight * 0.6 || box.bottom < innerHeight * 0.4)) scrollBy({ top: box.top + box.height / 2 - innerHeight / 2 });
     });
-    if (state.times.trim()) lines.push(`Days and times that suit me: ${state.times.trim()}`, '');
-    lines.push('Thanks,', state.name.trim());
-    return lines.join('\n').trim();
+    calm.addEventListener('change', () => { wanted = !calm.matches; sync(); });
+    settled.then(() => new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }, { threshold: 0.35 }).observe(phone));
+    button.hidden = false;
+    label();
+  });
+
+  // The story: one phone stays put for a screen and a half while its screen changes.
+  const story = $('story');
+  const track = $('track');
+  const beats = $$('li', track);
+  const nav = $('nav');
+  const trio = $('trio');
+  // Decided once per width: a phone's address bar changes the height mid-scroll, and that must not move the page.
+  let width = 0;
+  const pin = () => {
+    width = innerWidth;
+    // Shorter windows than these can't show a whole step, so they get the three phones instead.
+    const room = innerWidth > 940 ? 580 : innerWidth > 600 ? 760 : 600;
+    story.classList.toggle('pinned', !calm.matches && innerHeight >= room);
+    draw();
   };
-
-  const go = (step) => {
-    state.step = step;
-    render(true);
+  const draw = () => {
+    nav.classList.toggle('scrolled', scrollY > 12);
+    if (calm.matches) return;
+    if (scrollY < innerHeight) trio.style.setProperty('--y', (scrollY / innerHeight).toFixed(3));
+    if (!story.classList.contains('pinned')) return;
+    const box = track.getBoundingClientRect();
+    const p = clamp(-box.top / (box.height - innerHeight));
+    const now = Math.min(2, Math.floor(p * 3));
+    track.style.setProperty('--p', p.toFixed(3));
+    beats.forEach((li, i) => {
+      li.classList.toggle('on', i === now);
+      li.classList.toggle('done', i < now);
+    });
   };
+  let queued = false;
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; draw(); });
+  };
+  addEventListener('scroll', queue, { passive: true });
+  const mouse = matchMedia('(hover: hover) and (pointer: fine)');
+  addEventListener('resize', () => (innerWidth === width && !mouse.matches ? queue() : pin()));
+  addEventListener('beforeprint', () => story.classList.remove('pinned'));
+  addEventListener('afterprint', pin);
+  calm.addEventListener('change', pin);
+  pin();
 
-  const render = (moved) => {
-    const heading = el('h3', { tabIndex: -1 });
-    const bar = el('div', { className: 'progress' });
-    bar.setAttribute('aria-hidden', 'true');
-    for (let i = 0; i < 5; i++) bar.append(el('i', { className: i <= state.step ? 'on' : '' }));
-    const out = [bar, heading];
-
-    if (state.step === 0) {
-      heading.textContent = 'What would you like to work on?';
-      const choices = el('div', { className: 'choices' });
-      for (const topic in FIRST) {
-        const b = button(topic, '', () => { state.topic = topic; go(1); });
-        b.setAttribute('aria-pressed', state.topic === topic);
-        choices.append(b);
-      }
-      out.push(choices);
-    } else if (state.step < 4) {
-      const i = state.step - 1;
-      heading.textContent = questions()[i];
-      heading.id = 'question';
-      const box = el('textarea', { id: 'answer', maxLength: 500, value: state.answers[i], placeholder: 'Take your time. A few words is fine.', oninput: () => { state.answers[i] = box.value; } });
-      box.setAttribute('aria-labelledby', 'question');
-      box.style.marginTop = '24px';
-      out.push(box, el('div', { className: 'row' }, button('Continue', 'btn', () => go(state.step + 1)), button('Back', 'plain', () => go(state.step - 1))));
-    } else {
-      heading.textContent = 'Here’s your message.';
-      const text = el('textarea', { id: 'letter', className: 'letter' });
-      let edited = false;
-      text.oninput = () => { edited = true; };
-      const refresh = () => { if (!edited) text.value = letter(); };
-      const name = el('input', { id: 'name', autocomplete: 'given-name', maxLength: 80, value: state.name, oninput: () => { state.name = name.value; refresh(); } });
-      const times = el('input', { id: 'times', maxLength: 160, value: state.times, placeholder: 'Weekday evenings', oninput: () => { state.times = times.value; refresh(); } });
-      refresh();
-      const status = el('p', { className: 'status' });
-      status.setAttribute('role', 'status');
-      const send = el('a', { className: 'btn', href: `mailto:${EMAIL}` }, 'Open in my email');
-      send.onclick = () => {
-        send.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Booking a coaching session')}&body=${encodeURIComponent(text.value.replace(/\n/g, '\r\n'))}`;
-        status.textContent = `Press send in your email app. If nothing opened, copy the message and send it to ${EMAIL}.`;
-      };
-      const copy = button('Copy message', 'plain', async () => {
-        try {
-          await navigator.clipboard.writeText(text.value);
-          status.textContent = `Copied. Paste it into an email to ${EMAIL}.`;
-        } catch {
-          text.select();
-          status.textContent = `Your browser blocked copying. The message is selected, so you can copy it and send it to ${EMAIL}.`;
-        }
-      });
-      out.push(
-        el('p', {}, 'Change anything you like, then send it from your own email.'),
-        el('div', { className: 'pair' }, el('label', {}, 'Your name', name), el('label', {}, 'When suits you?', times)),
-        el('label', {}, 'Message', text),
-        el('div', { className: 'row' }, send, copy, button('Back', 'plain', () => go(3))),
-        status
-      );
+  // The booking form writes an email for the visitor to send themselves.
+  const form = $('book');
+  const note = $('book-note');
+  const copy = $('copy');
+  const message = () => {
+    const { name, email, help } = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]));
+    return `Hi Venkata,\n\nI'd like to ask about a coaching session.\n\nWhat I'd like help with:\n${help}\n\nThanks,\n${name}\n${email}`;
+  };
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    location.href = `mailto:venkatareddy.mukku@gmail.com?subject=${encodeURIComponent('Coaching session')}&body=${encodeURIComponent(message().replace(/\r?\n/g, '\r\n'))}`;
+    note.textContent = 'Your email app should open with the message ready to send. If it doesn’t, copy the message and email it to the address below.';
+    copy.hidden = false;
+  });
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(message());
+      note.textContent = 'Copied. Paste it into an email to venkatareddy.mukku@gmail.com.';
+    } catch {
+      note.textContent = 'Your browser didn’t allow copying. Please write to the address below.';
     }
-    panel.replaceChildren(...out);
-    if (moved) heading.focus({ preventScroll: true });
-    if (moved && panel.getBoundingClientRect().top < 0) panel.scrollIntoView({ block: 'start' });
-  };
-  render(false);
-
-  // "Work on your career" and friends skip straight to that topic's first question.
-  document.querySelectorAll('[data-topic]').forEach((a) => {
-    a.addEventListener('click', () => {
-      state.topic = a.dataset.topic;
-      state.step = 1;
-      render(false);
-    });
   });
 }
