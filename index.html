@@ -61,8 +61,8 @@
             "@type": "FAQPage",
             "mainEntity": [
               { "@type": "Question", "name": "How do I get the app?", "acceptedAnswer": { "@type": "Answer", "text": "BYT is in beta on Android. Email us for early access and we’ll reply about joining." } },
-              { "@type": "Question", "name": "Will it just tell me what to do?", "acceptedAnswer": { "@type": "Answer", "text": "No, unless you ask. If you want a perspective, it offers one or two as options to take or leave, then hands the decision back to you." } },
-              { "@type": "Question", "name": "Is the coach in the app a real person?", "acceptedAnswer": { "@type": "Answer", "text": "No. It’s an AI, and it can be wrong, so treat what it says as a perspective. When you want a person, you can book a session with Venkata. You don’t need the app to do that." } },
+              { "@type": "Question", "name": "Will it just tell me what to do?", "acceptedAnswer": { "@type": "Answer", "text": "No, even if you ask. BYT is a coach, not a mentor: it asks the questions that help you find your own answer, and the decision stays yours." } },
+              { "@type": "Question", "name": "Is the coach in the app a real person?", "acceptedAnswer": { "@type": "Answer", "text": "No. It’s an AI, so it can misunderstand you or get things wrong. You know your life best, and you decide what to do. When you want a person, you can book a session with Venkata. You don’t need the app to do that." } },
               { "@type": "Question", "name": "What does a session with Venkata cost?", "acceptedAnswer": { "@type": "Answer", "text": "The price isn’t listed here yet. Ask in your message and Venkata can tell you." } },
               { "@type": "Question", "name": "Is BYT a replacement for therapy?", "acceptedAnswer": { "@type": "Answer", "text": "No. BYT is a coach, not a therapist or a medical service, and it doesn’t diagnose or treat anything. If you’re struggling or feel unsafe, please contact a professional or your local emergency services. In the UK you can call 999, or Samaritans on 116 123." } }
             ]
@@ -111,7 +111,7 @@
       <section class="wrap versus" id="difference">
         <div class="head reveal">
           <h2>You’ve had enough advice.</h2>
-          <p class="lead">Tips are easy to read and easy to ignore. BYT is built on Co-Active coaching, the same approach <a class="link" href="#venkata">Venkata Reddy Mukku</a> is certified in. It listens, notices what’s underneath, and asks before it tells.</p>
+          <p class="lead">Tips are easy to read and easy to ignore. BYT is built on Co-Active coaching, the same approach <a class="link" href="#venkata">Venkata Reddy Mukku</a> is certified in. It listens, notices what’s underneath, and asks the questions that help you find your own answer.</p>
         </div>
         <article class="card reveal">
           <h3>A typical chatbot</h3>
@@ -209,7 +209,7 @@
             <input id="name" name="name" autocomplete="name" maxlength="80" required />
             <label for="email">Your email</label>
             <input id="email" name="email" type="email" autocomplete="email" maxlength="120" required />
-            <label for="help">What would you like help with?</label>
+            <label for="help">What would you like to work on?</label>
             <textarea id="help" name="help" rows="4" maxlength="1200" required></textarea>
             <button class="btn" type="submit">Ask Venkata <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" /></svg></button>
             <p class="note" id="book-note" role="status">This opens a ready-written email to Venkata. Nothing is sent until you send it, and Venkata replies by email to arrange a time.</p>
@@ -229,8 +229,8 @@
         <h2 class="reveal">Questions, answered.</h2>
         <div class="reveal">
           <details open><summary>How do I get the app?</summary><p>BYT is in beta on Android. Email us for early access and we’ll reply about joining.</p></details>
-          <details><summary>Will it just tell me what to do?</summary><p>No, unless you ask. If you want a perspective, it offers one or two as options to take or leave, then hands the decision back to you.</p></details>
-          <details><summary>Is the coach in the app a real person?</summary><p>No. It’s an AI, and it can be wrong, so treat what it says as a perspective. When you want a person, you can book a session with Venkata. You don’t need the app to do that.</p></details>
+          <details><summary>Will it just tell me what to do?</summary><p>No, even if you ask. BYT is a coach, not a mentor: it asks the questions that help you find your own answer, and the decision stays yours.</p></details>
+          <details><summary>Is the coach in the app a real person?</summary><p>No. It’s an AI, so it can misunderstand you or get things wrong. You know your life best, and you decide what to do. When you want a person, you can book a session with Venkata. You don’t need the app to do that.</p></details>
           <details><summary>What does a session with Venkata cost?</summary><p>The price isn’t listed here yet. Ask in your message and Venkata can tell you.</p></details>
           <details><summary>Is BYT a replacement for therapy?</summary><p>No. BYT is a coach, not a therapist or a medical service, and it doesn’t diagnose or treat anything. If you’re struggling or feel unsafe, please contact a professional or your local emergency services. In the UK you can call 999, or Samaritans on 116 123.</p></details>
         </div>
@@ -242,7 +242,7 @@
           <p class="lead">Join the Android beta, and bring the thing you’ve been putting off.</p>
           <a class="btn" href="mailto:eshaantr.mukku@gmail.com?subject=BYT%20early%20access&amp;body=Hi%2C%0D%0A%0D%0AI%27d%20like%20early%20access%20to%20the%20BYT%20app%20on%20Android.%0D%0A%0D%0AThe%20Google%20account%20email%20I%20use%20on%20my%20phone%3A%0D%0A%0D%0AThanks%2C">Email us for early access <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" /></svg></a>
           <p class="fine">The button opens a ready-written email. Tell us the Google account you use on your phone, and we’ll reply about joining. Or write to <a class="link" href="mailto:eshaantr.mukku@gmail.com?subject=BYT%20early%20access">eshaantr.mukku@gmail.com</a></p>
-          <p class="fine">Not on Android? You can still <a class="link" href="#venkata">coach with Venkata</a>. You don’t need the app.</p>
+          <p class="fine">Not on Android? You can still <span class="nb"><a class="link" href="#venkata">coach with Venkata</a>.</span> You don’t need the app.</p>
         </div>
         <div class="horizon" aria-hidden="true"></div>
       </section>

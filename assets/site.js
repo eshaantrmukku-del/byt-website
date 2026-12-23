@@ -100,7 +100,7 @@
   const copy = $('copy');
   const message = () => {
     const { name, email, help } = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]));
-    return `Hi Venkata,\n\nI'd like to ask about a coaching session.\n\nWhat I'd like help with:\n${help}\n\nThanks,\n${name}\n${email}`;
+    return `Hi Venkata,\n\nI'd like to ask about a coaching session.\n\nWhat I'd like to work on:\n${help}\n\nThanks,\n${name}\n${email}`;
   };
   form.addEventListener('submit', (e) => {
     e.preventDefault();
