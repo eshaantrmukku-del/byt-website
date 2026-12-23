@@ -5,6 +5,13 @@
   const clamp = (n) => Math.min(1, Math.max(0, n));
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
+  clearTimeout(window.plain);
+  // Arrived late: the page is already showing, so keep it showing and bring the form back.
+  if (!root.classList.contains('js')) {
+    $$('.reveal').forEach((el) => el.classList.add('in'));
+    root.classList.add('js');
+  }
+
   // Sections rise into place once, the first time they are seen.
   const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (!e.isIntersecting) return;
@@ -28,7 +35,7 @@
     let visible = false;
     const label = () => {
       button.textContent = !video.paused ? 'Pause' : video.ended ? 'Play again' : 'Play';
-      button.setAttribute('aria-label', `${button.textContent} the app recording`);
+      button.setAttribute('aria-label', `${button.textContent}: ${button.dataset.of}`);
     };
     const sync = () => {
       if (wanted && visible) video.play().catch(() => {});
@@ -36,8 +43,10 @@
     };
     video.addEventListener('playing', () => phone.classList.add('playing'));
     ['play', 'pause', 'ended'].forEach((type) => video.addEventListener(type, label));
+    // If the recording can't load, the still picture stays and the button goes.
+    video.addEventListener('error', () => { button.hidden = true; });
     if (once) video.addEventListener('ended', () => { wanted = false; });
-    button.addEventListener('click', () => { 
+    button.addEventListener('click', () => {
       wanted = video.paused;
       visible = true;
       sync();
@@ -51,48 +60,54 @@
     label();
   });
 
+  // The top bar gets its background once the page moves.
+  const nav = $('nav');
+  const bar = () => nav.classList.toggle('scrolled', scrollY > 12);
+  addEventListener('scroll', bar, { passive: true });
+  bar();
+
   // The story: one phone stays put for a screen and a half while its screen changes.
   const story = $('story');
-  const track = $('track');
-  const beats = $$('li', track);
-  const nav = $('nav');
-  const trio = $('trio');
-  // Decided once per width: a phone's address bar changes the height mid-scroll, and that must not move the page.
-  let width = 0;
-  const pin = () => {
-    width = innerWidth;
-    // Shorter windows than these can't show a whole step, so they get the three phones instead.
-    const room = innerWidth > 940 ? 580 : innerWidth > 600 ? 760 : 600;
-    story.classList.toggle('pinned', !calm.matches && innerHeight >= room);
-    draw();
-  };
-  const draw = () => {
-    nav.classList.toggle('scrolled', scrollY > 12);
-    if (calm.matches) return;
-    if (scrollY < innerHeight) trio.style.setProperty('--y', (scrollY / innerHeight).toFixed(3));
-    if (!story.classList.contains('pinned')) return;
-    const box = track.getBoundingClientRect();
-    const p = clamp(-box.top / (box.height - innerHeight));
-    const now = Math.min(2, Math.floor(p * 3));
-    track.style.setProperty('--p', p.toFixed(3));
-    beats.forEach((li, i) => {
-      li.classList.toggle('on', i === now);
-      li.classList.toggle('done', i < now);
-    });
-  };
-  let queued = false;
-  const queue = () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => { queued = false; draw(); });
-  };
-  addEventListener('scroll', queue, { passive: true });
-  const mouse = matchMedia('(hover: hover) and (pointer: fine)');
-  addEventListener('resize', () => (innerWidth === width && !mouse.matches ? queue() : pin()));
-  addEventListener('beforeprint', () => story.classList.remove('pinned'));
-  addEventListener('afterprint', pin);
-  calm.addEventListener('change', pin);
-  pin();
+  if (story) {
+    const track = $('track');
+    const beats = $$('li', track);
+    const trio = $('trio');
+    // Decided once per width: a phone's address bar changes the height mid-scroll, and that must not move the page.
+    let width = 0;
+    const pin = () => {
+      width = innerWidth;
+      // Shorter windows than these can't show a whole step, so they get the three phones instead.
+      const room = innerWidth > 940 ? 580 : innerWidth > 600 ? 760 : 600;
+      story.classList.toggle('pinned', !calm.matches && innerHeight >= room);
+      draw();
+    };
+    const draw = () => {
+      if (calm.matches) return;
+      if (scrollY < innerHeight) trio.style.setProperty('--y', (scrollY / innerHeight).toFixed(3));
+      if (!story.classList.contains('pinned')) return;
+      const box = track.getBoundingClientRect();
+      const p = clamp(-box.top / (box.height - innerHeight));
+      const now = Math.min(2, Math.floor(p * 3));
+      track.style.setProperty('--p', p.toFixed(3));
+      beats.forEach((li, i) => {
+        li.classList.toggle('on', i === now);
+        li.classList.toggle('done', i < now);
+      });
+    };
+    let queued = false;
+    const queue = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; draw(); });
+    };
+    addEventListener('scroll', queue, { passive: true });
+    const mouse = matchMedia('(hover: hover) and (pointer: fine)');
+    addEventListener('resize', () => (innerWidth === width && !mouse.matches ? queue() : pin()));
+    addEventListener('beforeprint', () => story.classList.remove('pinned'));
+    addEventListener('afterprint', pin);
+    calm.addEventListener('change', pin);
+    pin();
+  }
 
   // The booking form writes an email for the visitor to send themselves.
   const form = $('book');

@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>BYT: Build Your Tomorrow | Your AI life coach</title>
-    <meta name="description" content="An AI life coach in your pocket. Talk or type, and BYT asks the question that gets you moving, then remembers what you said. One-to-one coaching with Venkata Reddy Mukku too." />
+    <title>Build Your Tomorrow (BYT): AI life coach app for Android</title>
+    <meta name="description" content="An AI life coach app, in beta on Android, that asks the question that gets you moving. Or coach one-to-one with Venkata Reddy Mukku." />
     <meta name="theme-color" content="#0b1120" />
     <link rel="icon" href="assets/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
@@ -15,7 +15,7 @@
     <meta property="og:title" content="Build your tomorrow." />
     <meta property="og:description" content="An AI life coach in your pocket that listens, remembers you, and helps you find your own next step." />
     <meta property="og:url" content="https://buildyourtomorrow.app/" />
-    <meta property="og:image" content="https://buildyourtomorrow.app/assets/og-image.png" />
+    <meta property="og:image" content="https://buildyourtomorrow.app/assets/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="The words Build your tomorrow beside three screens from the BYT app." />
@@ -24,6 +24,15 @@
       {
         "@context": "https://schema.org",
         "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://buildyourtomorrow.app/#site",
+            "name": "Build Your Tomorrow",
+            "alternateName": "BYT",
+            "url": "https://buildyourtomorrow.app/",
+            "inLanguage": "en-GB",
+            "publisher": { "@id": "https://buildyourtomorrow.app/#byt" }
+          },
           {
             "@type": "Organization",
             "@id": "https://buildyourtomorrow.app/#byt",
@@ -45,6 +54,7 @@
             "@type": "Person",
             "@id": "https://buildyourtomorrow.app/#venkata",
             "name": "Venkata Reddy Mukku",
+            "url": "https://buildyourtomorrow.app/venkata/",
             "jobTitle": "Certified Professional Co-Active Coach",
             "image": "https://buildyourtomorrow.app/assets/venkata.jpg",
             "alumniOf": { "@type": "CollegeOrUniversity", "name": "Warwick Business School" },
@@ -54,29 +64,20 @@
             "@type": "Service",
             "name": "One-to-one coaching with Venkata Reddy Mukku",
             "serviceType": "Business, career and leadership coaching",
-            "url": "https://buildyourtomorrow.app/#book",
+            "url": "https://buildyourtomorrow.app/venkata/",
             "provider": { "@id": "https://buildyourtomorrow.app/#venkata" }
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              { "@type": "Question", "name": "How do I get the app?", "acceptedAnswer": { "@type": "Answer", "text": "BYT is in beta on Android. Email us for early access and we’ll reply about joining." } },
-              { "@type": "Question", "name": "Will it just tell me what to do?", "acceptedAnswer": { "@type": "Answer", "text": "No, even if you ask. BYT is a coach, not a mentor: it asks the questions that help you find your own answer, and the decision stays yours." } },
-              { "@type": "Question", "name": "Is the coach in the app a real person?", "acceptedAnswer": { "@type": "Answer", "text": "No. It’s an AI, so it can misunderstand you or get things wrong. You know your life best, and you decide what to do. When you want a person, you can book a session with Venkata. You don’t need the app to do that." } },
-              { "@type": "Question", "name": "What does a session with Venkata cost?", "acceptedAnswer": { "@type": "Answer", "text": "The price isn’t listed here yet. Ask in your message and Venkata can tell you." } },
-              { "@type": "Question", "name": "Is BYT a replacement for therapy?", "acceptedAnswer": { "@type": "Answer", "text": "No. BYT is a coach, not a therapist or a medical service, and it doesn’t diagnose or treat anything. If you’re struggling or feel unsafe, please contact a professional or your local emergency services. In the UK you can call 999, or Samaritans on 116 123." } }
-            ]
           }
         ]
       }
     </script>
     <script>
       document.documentElement.classList.add('js');
-      // If a script ever breaks, show everything plainly instead of leaving sections hidden.
-      addEventListener('error', function () { document.documentElement.classList.remove('js'); });
+      // If the site's own script breaks or never arrives, show everything plainly instead of leaving sections hidden.
+      addEventListener('error', function (e) { if (/\/assets\/site\.js/.test(e.filename)) document.documentElement.classList.remove('js'); });
+      window.plain = setTimeout(function () { document.documentElement.classList.remove('js'); }, 5000);
     </script>
     <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/site.css?v=93d981ba" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -103,7 +104,7 @@
             <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/app/chat.webp" /><img src="assets/app/chat-start.webp" alt="A coaching chat. Someone says they keep putting off applying for a design course, and the coach asks what’s important about it, then what’s really in the way of sending it." width="720" height="1558" fetchpriority="high" /></picture>
             <video src="assets/app/chat.mp4" width="720" height="1558" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           </div>
-          <figcaption><span>Real app, example conversation.</span> <button type="button" class="clip-btn" hidden>Pause</button></figcaption>
+          <figcaption><span>Real app, example conversation.</span> <button type="button" class="clip-btn" data-of="coaching chat recording" hidden>Pause</button></figcaption>
         </figure>
         <div class="horizon" aria-hidden="true"></div>
       </section>
@@ -138,7 +139,7 @@
               <div class="phone"><img src="assets/app/chat.webp" alt="The coaching chat. Asked what they would do tonight if a no said nothing about them, the person answers: Honestly? I’d finish it and send it." width="720" height="1558" loading="lazy" /></div>
             </li>
             <li>
-              <div class="say"><h3>Watch it take shape</h3><p>“Apply for the design course” is now a goal, in their own words. It’s 70% done, and it’s on the same screen as the rest of their life.</p></div>
+              <div class="say"><h3>Watch it take shape</h3><p>Make it a goal, and it sits beside everything else you’re working on. When you tell your coach you’ve made progress, it can offer to move the bar. You decide.</p></div>
               <div class="phone"><img src="assets/app/goals.webp" alt="The goals screen. Apply for the design course is at 70 percent, above Run a 10k at 45 and Write every Sunday at 30." width="720" height="1558" loading="lazy" /></div>
             </li>
             <li>
@@ -157,7 +158,7 @@
         <article class="feature wide reveal">
           <div>
             <h3>Say it out loud</h3>
-            <p>Have the same conversation by voice: on a walk, on the way home, or winding down at night. Pick from seven coach voices.</p>
+            <p>Have the same conversation by voice: on a walk, on the way home, or winding down at night. Pick from seven coach voices, with British, American, Australian, Indian and Nigerian accents.</p>
             <ul class="voices">
               <li style="--a:#3b82f6;--b:#22d3ee"><b>Leo</b> Friendly and grounded</li>
               <li style="--a:#fb923c;--b:#f472b6"><b>Ivy</b> Warm and unhurried</li>
@@ -167,7 +168,7 @@
               <li style="--a:#6366f1;--b:#a855f7"><b>Kai</b> Smooth and thoughtful</li>
               <li style="--a:#38bdf8;--b:#818cf8"><b>Sam</b> Calm and steady</li>
             </ul>
-            <button type="button" class="clip-btn" hidden>Pause</button>
+            <button type="button" class="clip-btn" data-of="voice session recording" hidden>Pause</button>
           </div>
           <div class="crop"><div class="phone clip"><img src="assets/app/voice.webp" alt="A voice session with Leo. A glowing blue sphere sits above the words: I’m listening. Go ahead, whenever you’re ready." width="720" height="1558" loading="lazy" /><video src="assets/app/voice.mp4" width="720" height="1558" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div></div>
         </article>
@@ -176,12 +177,12 @@
           <div class="crop"><div class="phone"><img src="assets/app/checkin.webp" alt="The daily check-in, asking How are you feeling, Alex? with moods to pick and sliders for happiness and stress." width="720" height="1558" loading="lazy" /></div></div>
         </article>
         <article class="feature reveal">
-          <div><h3>Your week at a glance</h3><p>See how often you showed up, then take any day’s check-in to your coach and talk it through.</p></div>
+          <div><h3>Your week at a glance</h3><p>See how often you showed up, then pick a recent check-in and talk it through with your coach.</p></div>
           <div class="crop"><div class="phone"><img src="assets/app/insights.webp" alt="The progress screen, with a weekly activity chart and past reflections, each with a Discuss button." width="720" height="1558" loading="lazy" /></div></div>
         </article>
         <ul class="also reveal">
-          <li><h3>It follows up</h3><p>A nudge on the day you told your coach you’d do something, and a check-in reminder at a time you choose.</p></li>
-          <li><h3>It never scolds</h3><p>If it didn’t happen, the question is what you learned.</p></li>
+          <li><h3>It follows up</h3><p>A nudge on the day you said you’d do something, and a “How did it go?” the evening after. Daily check-in reminders too, if you want them.</p></li>
+          <li><h3>Curious, not critical</h3><p>If it didn’t happen, your coach asks what got in the way and what you learned.</p></li>
         </ul>
       </section>
 
@@ -202,6 +203,7 @@
               <div><dt>MBA</dt><dd>Strategy and International Business, Warwick Business School</dd></div>
             </dl>
             <a class="link" href="https://www.linkedin.com/in/venkata-reddy-mukku-5403246/" target="_blank" rel="noopener">See Venkata on LinkedIn</a>
+            <a class="link" href="venkata/">More about coaching with Venkata</a>
           </div>
           <form class="book" id="book" method="dialog">
             <h3>Ask about a session</h3>
@@ -221,15 +223,16 @@
 
       <section class="wrap private reveal" id="privacy">
         <h2>What you say stays yours.</h2>
-        <ul><li>Nobody reads your conversations, unless you report a reply</li><li>Your data is never sold</li><li>We never store your voice audio</li><li>Delete everything, any time</li></ul>
+        <ul><li>We don’t read your conversations, only a reply you choose to report</li><li>Your data is never sold</li><li>We never store your voice audio</li><li>Delete everything, any time</li></ul>
         <a class="link" href="privacy/">Read the privacy policy</a>
       </section>
 
       <section class="wrap faq" id="questions">
         <h2 class="reveal">Questions, answered.</h2>
         <div class="reveal">
-          <details open><summary>How do I get the app?</summary><p>BYT is in beta on Android. Email us for early access and we’ll reply about joining.</p></details>
+          <details open><summary>How do I get the app?</summary><p>BYT is in beta on Android, for people aged 18 and over. Email us the Google account you use on your phone, and we’ll reply about joining.</p></details>
           <details><summary>Will it just tell me what to do?</summary><p>No, even if you ask. BYT is a coach, not a mentor: it asks the questions that help you find your own answer, and the decision stays yours.</p></details>
+          <details><summary>Is there a limit on how much I can use it?</summary><p>Yes. Each day comes with a coaching allowance, and the app shows how much is left at the top of the chat. Voice uses more of it than typing. If you run out mid-conversation, you can keep going on what’s left of your week.</p></details>
           <details><summary>Is the coach in the app a real person?</summary><p>No. It’s an AI, so it can misunderstand you or get things wrong. You know your life best, and you decide what to do. When you want a person, you can book a session with Venkata. You don’t need the app to do that.</p></details>
           <details><summary>What does a session with Venkata cost?</summary><p>The price isn’t listed here yet. Ask in your message and Venkata can tell you.</p></details>
           <details><summary>Is BYT a replacement for therapy?</summary><p>No. BYT is a coach, not a therapist or a medical service, and it doesn’t diagnose or treat anything. If you’re struggling or feel unsafe, please contact a professional or your local emergency services. In the UK you can call 999, or Samaritans on 116 123.</p></details>
@@ -239,7 +242,7 @@
       <section class="end" id="access">
         <div class="reveal">
           <h2>Tomorrow starts <span class="glow">tonight.</span></h2>
-          <p class="lead">Join the Android beta, and bring the thing you’ve been putting off.</p>
+          <p class="lead">Join the Android beta. Bring a decision, a goal, or whatever’s been on your mind.</p>
           <a class="btn" href="mailto:eshaantr.mukku@gmail.com?subject=BYT%20early%20access&amp;body=Hi%2C%0D%0A%0D%0AI%27d%20like%20early%20access%20to%20the%20BYT%20app%20on%20Android.%0D%0A%0D%0AThe%20Google%20account%20email%20I%20use%20on%20my%20phone%3A%0D%0A%0D%0AThanks%2C">Email us for early access <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" /></svg></a>
           <p class="fine">The button opens a ready-written email. Tell us the Google account you use on your phone, and we’ll reply about joining. Or write to <a class="link" href="mailto:eshaantr.mukku@gmail.com?subject=BYT%20early%20access">eshaantr.mukku@gmail.com</a></p>
           <p class="fine">Not on Android? You can still <span class="nb"><a class="link" href="#venkata">coach with Venkata</a>.</span> You don’t need the app.</p>
@@ -252,6 +255,6 @@
       <span>© 2026 Build Your Tomorrow</span>
       <nav aria-label="Footer"><a href="#story">How it works</a><a href="#venkata">Coach with Venkata</a><a href="privacy/">Privacy</a><a href="delete-account/">Delete account</a><a href="mailto:eshaantr.mukku@gmail.com">Contact</a></nav>
     </footer>
-    <script src="assets/site.js" onerror="document.documentElement.classList.remove('js')"></script>
+    <script src="assets/site.js?v=ee9b7b78" onerror="document.documentElement.classList.remove('js')"></script>
   </body>
 </html>
