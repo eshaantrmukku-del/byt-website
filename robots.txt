@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://eshaantrmukku-del.github.io/byt-website/sitemap.xml
+Sitemap: https://byt.busymintstudio.com/sitemap.xml

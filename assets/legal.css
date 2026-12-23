@@ -1,20 +1,17 @@
 /* Shared look for the privacy and account-deletion pages; matches the home page. */
 :root {
-  --bg: #0b1120;
-  --bg-2: #0e1628;
-  --card: #141c2b;
-  --surface: #1b2436;
-  --border: #27324a;
-  --line: rgba(148, 163, 184, 0.12);
-  --text: #f1f5f9;
-  --text-2: #94a3b8;
-  --text-3: #64748b;
-  --blue: #3b82f6;
-  --blue-2: #2563eb;
-  --blue-soft: rgba(59, 130, 246, 0.14);
-  --cyan: #22d3ee;
-  --danger: #f87171;
-  --nav-h: 4rem;
+  color-scheme: light;
+  --bg: #fff;
+  --card: #eef4ff;
+  --border: #d5dcea;
+  --line: #d5dcea;
+  --text: #141414;
+  --text-2: #4a4f5c;
+  --text-3: #596174;
+  --blue: #1c50d8;
+  --blue-2: #0d1f56;
+  --blue-soft: #dbe7ff;
+  --nav-h: 4.5rem;
 }
 
 *,
@@ -30,7 +27,7 @@ html {
 
 body {
   margin: 0;
-  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.7;
@@ -38,7 +35,7 @@ body {
 }
 
 a {
-  color: #60a5fa;
+  color: var(--blue);
   text-decoration: none;
 }
 
@@ -66,7 +63,7 @@ a:focus-visible {
   width: 1.6rem;
   height: 0.2rem;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--blue), var(--cyan));
+  background: linear-gradient(90deg, var(--blue), #ffd9a3);
 }
 
 /* Nav */
@@ -77,9 +74,7 @@ a:focus-visible {
   height: var(--nav-h);
   display: flex;
   align-items: center;
-  background: rgba(11, 17, 32, 0.82);
-  backdrop-filter: saturate(160%) blur(18px);
-  -webkit-backdrop-filter: saturate(160%) blur(18px);
+  background: #fff;
   border-bottom: 1px solid var(--line);
 }
 
@@ -116,12 +111,11 @@ a:focus-visible {
   justify-content: center;
   gap: 0.55rem;
   padding: 0.85rem 1.4rem;
-  border-radius: 999px;
-  font-size: 0.95rem;
+  border-radius: 6px;
+  font-size: 1rem;
   font-weight: 600;
   color: #fff;
   background: var(--blue);
-  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.35);
   transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 
@@ -147,7 +141,7 @@ a:focus-visible {
 }
 
 .btn.ghost:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--card);
 }
 
 .btn svg {
@@ -163,13 +157,6 @@ a:focus-visible {
   border-bottom: 1px solid var(--line);
 }
 
-.page-head::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(50rem 22rem at 50% 120%, rgba(59, 130, 246, 0.28), transparent 65%);
-  pointer-events: none;
-}
 
 .page-head .wrap {
   position: relative;
@@ -184,7 +171,7 @@ a:focus-visible {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #60a5fa;
+  color: var(--blue);
 }
 
 h1 {
@@ -235,7 +222,7 @@ h1 {
 
 .doc p,
 .doc li {
-  color: #cbd5e1;
+  color: #33384a;
 }
 
 .doc p {
@@ -253,7 +240,7 @@ h1 {
 }
 
 .doc li::marker {
-  color: #60a5fa;
+  color: var(--blue);
 }
 
 .doc strong {
@@ -315,7 +302,7 @@ h1 {
   padding: 1.2rem 1.25rem;
   border-radius: 1rem;
   border: 1px solid rgba(59, 130, 246, 0.35);
-  background: linear-gradient(160deg, rgba(59, 130, 246, 0.12), var(--card) 70%);
+  background: var(--card);
 }
 
 .promise strong {
@@ -337,12 +324,12 @@ h1 {
   border-radius: 1rem;
   border: 1px solid var(--border);
   background: var(--card);
-  color: #cbd5e1;
+  color: #33384a;
 }
 
 .note.warn {
   border-color: rgba(248, 113, 113, 0.35);
-  background: linear-gradient(160deg, rgba(248, 113, 113, 0.08), var(--card) 70%);
+  background: #fff1ef;
 }
 
 /* Steps (account deletion) */
@@ -359,8 +346,7 @@ h1 {
 
 .option.primary {
   border-color: rgba(59, 130, 246, 0.45);
-  background: linear-gradient(160deg, rgba(59, 130, 246, 0.12), var(--card) 60%);
-  box-shadow: 0 30px 70px -35px rgba(59, 130, 246, 0.55);
+  background: var(--card);
 }
 
 .option-label {
@@ -372,7 +358,7 @@ h1 {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #93c5fd;
+  color: var(--blue);
   background: var(--blue-soft);
 }
 
@@ -410,7 +396,7 @@ h1 {
   place-items: center;
   font-size: 0.82rem;
   font-weight: 700;
-  color: #93c5fd;
+  color: var(--blue);
   border: 1.5px solid var(--blue);
 }
 
@@ -449,3 +435,8 @@ footer .wrap {
 .foot-links a[aria-current='page'] {
   color: var(--text);
 }
+
+/* The home page's blue sky carries through to these pages' headers. */
+.page-head { background: linear-gradient(#1c50d8, #3f83f5); color: #fff; border-bottom: 0; }
+.page-head .intro, .page-head .meta { color: #fff; }
+.eyebrow { display: none; }
