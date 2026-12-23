@@ -250,8 +250,8 @@ footer a { padding-block: 10px; }
   .trio .side { top: 50px; width: 200px; margin-left: -250px; } .trio .side + .side { margin-left: 250px; }
   .trio .front { width: 262px; }
   .crop { height: 310px; }
-  /* Ends just under the week chart, whatever the phone's width. */
-  .inside .feature:nth-of-type(3) .crop { height: calc(min(290px, 100vw - 88px) * 1.152); }
+  /* Ends just under the first two-week chart, whatever the phone's width. */
+  .inside .feature:nth-of-type(3) .crop { height: calc(min(290px, 100vw - 88px) * 1.6); }
   .wide .crop { height: 390px; }
   .crop .phone, .wide .phone { width: min(290px, 100%); }
   .also { gap: 28px; }

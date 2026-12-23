@@ -96,7 +96,10 @@
       const box = track.getBoundingClientRect();
       const reading = box.top < innerHeight / 2 && box.bottom > innerHeight / 2;
       if (!story.classList.contains('pinned')) {
-        step = reading ? Math.max(0, beats.filter((li) => li.getBoundingClientRect().top < innerHeight / 2).length - 1) : -1;
+        // Side by side, the steps all start level, so keep the one already being read.
+        if (!reading) step = -1;
+        else if (innerWidth > 940) step = Math.max(0, step);
+        else step = Math.max(0, beats.filter((li) => li.getBoundingClientRect().top < innerHeight / 2).length - 1);
         return;
       }
       const p = clamp(-box.top / (box.height - innerHeight));
