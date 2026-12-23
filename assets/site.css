@@ -158,6 +158,8 @@ figcaption { z-index: 2; display: flex; flex-wrap: wrap; justify-content: center
 .book textarea { min-height: 124px; resize: vertical; }
 .book input:focus-visible, .book textarea:focus-visible { outline-offset: 1px; border-radius: 14px; }
 .book .btn { width: 100%; margin-top: 24px; }
+/* The form needs its script. Without it, only Venkata's address is shown. */
+html:not(.js) .book > :not(h3, .note:last-child) { display: none; }
 .note { margin-top: 14px; font-size: 15px; color: var(--text-2); }
 .plain { min-height: 44px; margin-top: 6px; padding: 8px 0; border: 0; background: none; color: var(--link); font-family: inherit; font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 
