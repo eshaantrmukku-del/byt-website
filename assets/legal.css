@@ -475,6 +475,12 @@ footer .wrap {
   text-underline-offset: 3px;
 }
 
+/* A phone on its side has little height, so the bar scrolls away with the page. */
+@media (max-height: 480px) and (orientation: landscape) {
+  html { scroll-padding-top: 1.5rem; }
+  .nav { position: static; }
+}
+
 /* High-contrast modes drop backgrounds and shadows, so buttons need an edge. */
 @media (forced-colors: active) {
   .btn { border: 1px solid; }

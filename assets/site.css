@@ -276,6 +276,8 @@ footer a { padding-block: 10px; }
   .venkata dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .voices { gap: 14px 12px; }
 }
+/* A phone on its side has little height, so the bar scrolls away with the page. */
+@media (max-height: 480px) and (orientation: landscape) { .nav { position: absolute; } html { scroll-padding-top: 40px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition-duration: .01s !important; } }
 /* High-contrast modes drop backgrounds and shadows, so buttons need an edge. */
 @media (forced-colors: active) { .btn { border: 1px solid; } }
