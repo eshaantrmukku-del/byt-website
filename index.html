@@ -77,7 +77,7 @@
       window.plain = setTimeout(function () { document.documentElement.classList.remove('js'); }, 5000);
     </script>
     <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/site.css?v=4ef52092" />
+    <link rel="stylesheet" href="assets/site.css?v=2adbbec1" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -104,7 +104,7 @@
             <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/app/chat.webp" /><img src="assets/app/chat-start.webp" alt="A coaching chat. Someone says they keep putting off applying for a design course, and the coach asks what’s important about it, then what’s really in the way of sending it." width="720" height="1558" fetchpriority="high" /></picture>
             <video src="assets/app/chat.mp4" width="720" height="1558" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           </div>
-          <figcaption><span>Real app, example conversation.</span> <button type="button" class="clip-btn" data-of="coaching chat recording" hidden>Pause</button></figcaption>
+          <figcaption><span>Real app screens. We wrote this conversation as an example.</span> <button type="button" class="clip-btn" data-of="coaching chat recording" hidden>Pause</button></figcaption>
         </figure>
         <div class="horizon" aria-hidden="true"></div>
       </section>
@@ -112,7 +112,7 @@
       <section class="wrap versus" id="difference">
         <div class="head reveal">
           <h2>You’ve had enough advice.</h2>
-          <p class="lead">Tips are easy to read and easy to ignore. BYT is built on Co-Active coaching, the same approach <a class="link" href="#venkata">Venkata Reddy Mukku</a> is certified in. It listens, notices what’s underneath, and asks the questions that help you find your own answer.</p>
+          <p class="lead">Tips are easy to read and easy to ignore. BYT is made to coach instead. It listens, notices what’s underneath, and asks the questions that help you find your own answer.</p>
         </div>
         <article class="card reveal">
           <h3>A typical chatbot</h3>
@@ -130,7 +130,7 @@
       <section class="story" id="story">
         <div class="wrap head reveal">
           <h2>From stuck to sent.</h2>
-          <p class="lead">One course application, put off for weeks. Here’s how it moves, in three screens from the app.</p>
+          <p class="lead">Picture one course application, put off for weeks. Here’s how it could move, in three screens from the app.</p>
         </div>
         <div class="track" id="track">
           <ol class="beats wrap">
@@ -198,12 +198,12 @@
               <li><b>Leadership.</b> Lead with intention and bring out the best in people.</li>
             </ul>
             <dl>
-              <div><dt>CPCC</dt><dd>Certified Professional Co-Active Coach</dd></div>
+              <div><dt>CPCC</dt><dd>Certified Professional Co-Active Coach, awarded by the Co-Active Training Institute</dd></div>
               <div><dt>20+ years</dt><dd>of global leadership in nanotechnology and semiconductor capital equipment</dd></div>
               <div><dt>MBA</dt><dd>Strategy and International Business, Warwick Business School</dd></div>
             </dl>
+            <a class="link" href="venkata/">How coaching with Venkata works</a>
             <a class="link" href="https://www.linkedin.com/in/venkata-reddy-mukku-5403246/" target="_blank" rel="noopener">See Venkata on LinkedIn</a>
-            <a class="link" href="venkata/">More about coaching with Venkata</a>
           </div>
           <form class="book" id="book" method="dialog">
             <h3>Ask about a session</h3>
@@ -212,7 +212,8 @@
             <label for="email">Your email</label>
             <input id="email" name="email" type="email" autocomplete="email" maxlength="120" required />
             <label for="help">What would you like to work on?</label>
-            <textarea id="help" name="help" rows="4" maxlength="1200" required></textarea>
+            <p class="note" id="help-hint">A sentence or two is plenty, and questions are welcome.</p>
+            <textarea id="help" name="help" rows="4" maxlength="1200" aria-describedby="help-hint" required></textarea>
             <button class="btn" type="submit">Ask Venkata <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" /></svg></button>
             <p class="note" id="book-note" role="status">This opens a ready-written email to Venkata. This website doesn’t keep what you type, and nothing is sent until you send it. Venkata replies by email to arrange a time.</p>
             <button class="plain" type="button" id="copy" hidden>Copy the message instead</button>
@@ -223,19 +224,22 @@
 
       <section class="wrap private reveal" id="privacy">
         <h2>What you say stays yours.</h2>
-        <ul><li>We don’t read your conversations, only a reply you choose to report</li><li>Your data is never sold</li><li>We never store your voice audio</li><li>Delete everything, any time</li></ul>
+        <ul class="six"><li>We don’t read your conversations, only a reply you choose to report</li><li>Google’s AI writes the replies, under terms that rule out training its models on what you say</li><li>See the notes your coach keeps about you, and remove any of them</li><li>Your data is never sold</li><li>We never store your voice audio</li><li>Delete your account and everything in it, any time</li></ul>
         <a class="link" href="privacy/">Read the privacy policy</a>
       </section>
 
       <section class="wrap faq" id="questions">
-        <h2 class="reveal">Questions, answered.</h2>
+        <div class="reveal">
+          <h2>Questions, answered.</h2>
+          <p class="fine">BYT is an AI coach, not a therapist, and it can get things wrong. If you feel unsafe, contact your local emergency services. In the UK, call <a class="link" href="tel:999">999</a>, or Samaritans on <a class="link" href="tel:116123">116 123</a>, day or night.</p>
+        </div>
         <div class="reveal">
           <details open><summary>How do I get the app?</summary><p>BYT is in beta on Android, for people aged 18 and over. Email us the Google account you use on your phone, and we’ll reply about joining.</p></details>
           <details><summary>Will it just tell me what to do?</summary><p>No, even if you ask. BYT is a coach, not a mentor: it asks the questions that help you find your own answer, and the decision stays yours.</p></details>
           <details><summary>Is there a limit on how much I can use it?</summary><p>Yes. Each day comes with a coaching allowance, and the app shows how much is left at the top of the chat. Voice uses more of it than typing. If you run out mid-conversation, you can keep going on what’s left of your week.</p></details>
-          <details><summary>Is the coach in the app a real person?</summary><p>No. It’s an AI, so it can misunderstand you or get things wrong. You know your life best, and you decide what to do. When you want a person, you can book a session with Venkata. You don’t need the app to do that.</p></details>
-          <details><summary>Where do my conversations go?</summary><p>They’re saved to your account, so your coach can remember you. Google’s AI writes the coach’s replies and handles voice, under terms that don’t let Google use your conversations to train its models. <a class="link" href="privacy/#providers">See the services we use</a></p></details>
-          <details><summary>What does a session with Venkata cost?</summary><p>The price isn’t listed here yet. Ask in your message and Venkata can tell you.</p></details>
+          <details><summary>Is the coach in the app a real person?</summary><p>No. It’s an AI, so it can misunderstand you or get things wrong. You know your life best, and you decide what to do. When you want a person, you can ask Venkata about a one-to-one session. You don’t need the app to do that.</p></details>
+          <details><summary>Where do my conversations go?</summary><p>They’re saved to your account, so your coach can remember you. You can read its notes in Settings and remove any of them. Google’s AI writes the coach’s replies and handles voice, under terms that don’t let Google use your conversations to train its models. Google may keep what’s sent for a short time to check for abuse. <a class="link" href="privacy/#providers">See the services we use</a></p></details>
+          <details><summary>What does a session with Venkata cost?</summary><p>The price isn’t listed here yet. Ask in your message, along with how long a session is and whether you’d meet online or in person. Asking doesn’t commit you to anything.</p></details>
           <details><summary>Is BYT a replacement for therapy?</summary><p>No. BYT is a coach, not a therapist or a medical service, and it doesn’t diagnose or treat anything. If you’re struggling or feel unsafe, please contact a professional or your local emergency services. In the UK you can call 999, or Samaritans on 116 123.</p></details>
         </div>
       </section>

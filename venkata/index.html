@@ -44,7 +44,7 @@
       window.plain = setTimeout(function () { document.documentElement.classList.remove('js'); }, 5000);
     </script>
     <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../assets/site.css?v=4ef52092" />
+    <link rel="stylesheet" href="../assets/site.css?v=2adbbec1" />
   </head>
   <body class="solo">
     <a class="skip" href="#main">Skip to content</a>
@@ -63,7 +63,7 @@
             <h1>Coaching with Venkata Reddy Mukku.</h1>
             <p>One-to-one coaching on business growth, your career and leadership. You bring what matters. Venkata listens, and asks the questions that help you find your own answer.</p>
             <dl>
-              <div><dt>CPCC</dt><dd>Certified Professional Co-Active Coach</dd></div>
+              <div><dt>CPCC</dt><dd>Certified Professional Co-Active Coach, awarded by the Co-Active Training Institute</dd></div>
               <div><dt>20+ years</dt><dd>of global leadership in nanotechnology and semiconductor capital equipment</dd></div>
               <div><dt>MBA</dt><dd>Strategy and International Business, Warwick Business School</dd></div>
             </dl>
@@ -76,7 +76,8 @@
             <label for="email">Your email</label>
             <input id="email" name="email" type="email" autocomplete="email" maxlength="120" required />
             <label for="help">What would you like to work on?</label>
-            <textarea id="help" name="help" rows="4" maxlength="1200" required></textarea>
+            <p class="note" id="help-hint">A sentence or two is plenty, and questions are welcome.</p>
+            <textarea id="help" name="help" rows="4" maxlength="1200" aria-describedby="help-hint" required></textarea>
             <button class="btn" type="submit">Ask Venkata <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" /></svg></button>
             <p class="note" id="book-note" role="status">This opens a ready-written email to Venkata. This website doesn’t keep what you type, and nothing is sent until you send it. Venkata replies by email to arrange a time.</p>
             <button class="plain" type="button" id="copy" hidden>Copy the message instead</button>
@@ -116,7 +117,7 @@
         <h2 class="reveal">Before you write.</h2>
         <div class="reveal">
           <details open><summary>What happens after I ask?</summary><p>Venkata replies by email to arrange a time. Nothing is booked until you’ve agreed it together.</p></details>
-          <details><summary>What does a session cost?</summary><p>The price isn’t listed here yet. Ask in your message and Venkata can tell you.</p></details>
+          <details><summary>What does a session cost?</summary><p>The price isn’t listed here yet. Ask in your message, along with how long a session is and whether you’d meet online or in person. Asking doesn’t commit you to anything.</p></details>
           <details><summary>Do I need the BYT app?</summary><p>No. Coaching with Venkata doesn’t depend on the app, or on which phone you have.</p></details>
           <details><summary>Is coaching the same as therapy?</summary><p>No. Coaching looks at what you want and what you’ll do about it. It isn’t therapy or medical care. If you’re struggling or feel unsafe, please contact a professional or your local emergency services. In the UK you can call 999, or Samaritans on 116 123.</p></details>
         </div>

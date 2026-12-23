@@ -179,9 +179,11 @@ html:not(.js) .book > :not(h2, h3, .note:last-child) { display: none; }
 .private { padding-top: var(--gap); }
 .private ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-block: 44px 28px; }
 .private .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 941px) { .private .six { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .private li { padding-top: 18px; border-top: 2px solid var(--blue); font-size: 20px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3; }
 .faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: start; padding-top: var(--gap); }
 .faq h2 { font-size: clamp(38px, 4.4vw, 62px); }
+.faq .fine { max-width: 38ch; margin-top: 22px; }
 details { border-bottom: 1px solid var(--border); }
 details:first-child { border-top: 1px solid var(--border); }
 summary { display: flex; justify-content: space-between; gap: 20px; padding-block: 21px; font-size: 19px; font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; }
