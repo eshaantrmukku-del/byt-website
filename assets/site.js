@@ -7,7 +7,8 @@
 
   clearTimeout(window.plain);
   // Arrived late: the page is already showing, so keep it showing and bring the form back.
-  if (!root.classList.contains('js')) {
+  const late = !root.classList.contains('js');
+  if (late) {
     $$('.reveal').forEach((el) => el.classList.add('in'));
     root.classList.add('js');
   }
@@ -74,20 +75,33 @@
     const trio = $('trio');
     // Decided once per width: a phone's address bar changes the height mid-scroll, and that must not move the page.
     let width = 0;
+    // The step being read, or -1 when the story is off screen. Turning a phone changes the layout, and this keeps the place.
+    let step = -1;
     const pin = () => {
       width = innerWidth;
       // Shorter windows than these can't show a whole step, so they get the three phones instead.
       const room = innerWidth > 940 ? 580 : innerWidth > 600 ? 760 : 600;
-      story.classList.toggle('pinned', !calm.matches && innerHeight >= room);
+      const was = story.classList.contains('pinned');
+      const pinned = !late && !calm.matches && innerHeight >= room;
+      story.classList.toggle('pinned', pinned);
+      if (step >= 0 && pinned !== was) {
+        const box = (pinned ? track : beats[step]).getBoundingClientRect();
+        scrollTo({ top: scrollY + box.top + (pinned ? ((step + 0.5) / 3) * (box.height - innerHeight) : -96), behavior: 'instant' });
+      }
       draw();
     };
     const draw = () => {
-      if (calm.matches) return;
+      if (calm.matches) { step = -1; return; }
       if (scrollY < innerHeight) trio.style.setProperty('--y', (scrollY / innerHeight).toFixed(3));
-      if (!story.classList.contains('pinned')) return;
       const box = track.getBoundingClientRect();
+      const reading = box.top < innerHeight / 2 && box.bottom > innerHeight / 2;
+      if (!story.classList.contains('pinned')) {
+        step = reading ? Math.max(0, beats.filter((li) => li.getBoundingClientRect().top < innerHeight / 2).length - 1) : -1;
+        return;
+      }
       const p = clamp(-box.top / (box.height - innerHeight));
       const now = Math.min(2, Math.floor(p * 3));
+      step = reading ? now : -1;
       track.style.setProperty('--p', p.toFixed(3));
       beats.forEach((li, i) => {
         li.classList.toggle('on', i === now);
