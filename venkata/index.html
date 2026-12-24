@@ -3,30 +3,28 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Coaching with Venkat Reddy Mukku (CPCC) | Build Your Tomorrow</title>
-    <meta name="description" content="One-to-one coaching on business growth, career and leadership with Venkat Reddy Mukku, a certified coach with 20+ years of global experience." />
-    <meta name="theme-color" content="#F6F7F1" />
-    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="96x96" />
+    <title>Venkat Reddy Mukku, Co-Active coach (CPCC) | BYT</title>
+    <meta name="description" content="One-to-one coaching on business growth, careers and leadership with Venkat Reddy Mukku, Certified Professional Co-Active Coach." />
+    <meta name="theme-color" content="#0b1120" />
+    <link rel="icon" href="../assets/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
     <link rel="canonical" href="https://buildyourtomorrow.app/venkata/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_GB" />
     <meta property="og:site_name" content="Build Your Tomorrow" />
-    <meta property="og:title" content="Been there. Now coaching you through it." />
-    <meta property="og:description" content="One-to-one coaching on business growth, career and leadership with Venkat Reddy Mukku." />
+    <meta property="og:title" content="Coaching with Venkat Reddy Mukku" />
+    <meta property="og:description" content="One-to-one coaching on business growth, your career and leadership." />
     <meta property="og:url" content="https://buildyourtomorrow.app/venkata/" />
-    <meta property="og:image" content="https://buildyourtomorrow.app/assets/og-venkata.jpg" />
+    <meta property="og:image" content="https://buildyourtomorrow.app/assets/og-venkat.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Been there. Now coaching you through it. Venkat Reddy Mukku, Certified Professional Co-Active Coach." />
+    <meta property="og:image:alt" content="A portrait of Venkat Reddy Mukku beside the words: When you want a person." />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "ProfilePage",
         "url": "https://buildyourtomorrow.app/venkata/",
-        "inLanguage": "en-GB",
         "mainEntity": {
           "@type": "Person",
           "@id": "https://buildyourtomorrow.app/#venkata",
@@ -35,190 +33,110 @@
           "jobTitle": "Certified Professional Co-Active Coach",
           "image": "https://buildyourtomorrow.app/assets/venkata.jpg",
           "alumniOf": { "@type": "CollegeOrUniversity", "name": "Warwick Business School" },
-          "knowsAbout": ["Business growth", "Career", "Leadership"],
           "sameAs": "https://www.linkedin.com/in/venkata-reddy-mukku-5403246/"
         }
       }
     </script>
     <script>
-      document.documentElement.classList.add('js');
-      // If the site's own script breaks or never arrives, the page falls back to plain links.
-      addEventListener('error', function (e) { if (/\/assets\/site\.js/.test(e.filename)) document.documentElement.classList.remove('js'); });
-      window.plain = setTimeout(function () { document.documentElement.classList.remove('js'); }, 5000);
+      (function (c) {
+        c.add('js');
+        // 'move' switches on every effect. Without it the page is complete and still.
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) c.add('move');
+        var plain = function () { c.remove('js', 'move'); };
+        // If the site's own script breaks or never arrives, show everything plainly instead of leaving sections hidden.
+        addEventListener('error', function (e) { if (/\/assets\/site\.js/.test(e.filename)) plain(); });
+        window.plain = setTimeout(plain, 5000);
+      })(document.documentElement.classList);
     </script>
-    <link rel="preload" href="../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../assets/site.css?v=5a86d5a5" />
+    <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/site.css?v=2bc75ab1" />
   </head>
   <body class="solo">
     <a class="skip" href="#main">Skip to content</a>
 
-    <header class="top" id="header">
-      <div class="wrap">
-        <a class="brand" href="../" aria-label="Build Your Tomorrow, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h4.5v16H8zM2 23h28v4.5H2z" /></svg><span>Build Your <span>Tomorrow</span></span></a>
-        <nav class="full" aria-label="Main"><a href="../#app">The app</a><a href="../#difference">How it coaches</a><a href="../#privacy">Privacy</a><a href="../#questions">Questions</a></nav>
-        <a class="to-coach" href="./" aria-current="page">Coaching</a>
-        <a class="btn small" href="../#access">Join</a>
-        <details class="menu">
-          <summary aria-label="Menu"><span aria-hidden="true"></span></summary>
-          <nav aria-label="Menu"><a href="../#app">The app</a><a href="./">Coaching with Venkat</a><a href="../#difference">How it coaches</a><a href="../#inside">Inside the app</a><a href="../#privacy">Privacy and safety</a><a href="../#questions">Questions</a></nav>
-        </details>
-      </div>
+    <canvas id="sky" aria-hidden="true"></canvas>
+
+    <header class="nav" id="nav">
+      <a class="brand" href="../" aria-label="Build Your Tomorrow, home"><img src="../assets/icon-512.png" alt="" width="36" height="36" /><span>Build Your Tomorrow</span></a>
+      <nav aria-label="Main"><a href="#coaching">How coaching works</a><a href="#questions">Questions</a><a href="../">The BYT app</a></nav>
+      <a class="btn small" href="#book">Ask about a session</a>
+      <details class="menu" id="menu"><summary aria-label="Menu"><i></i><i></i></summary><nav aria-label="Menu"><a href="#coaching">How coaching works</a><a href="#questions">Questions</a><a href="../">The BYT app</a></nav></details>
     </header>
 
     <main id="main">
-      <section class="meet" id="venkata">
-        <div class="wrap">
-          <h1>What would you like to work&nbsp;on?</h1>
-          <div class="who"><img src="../assets/venkata.webp" width="130" height="130" alt="Venkat Reddy Mukku, in a light open-collared shirt." /><div><h2>Venkat Reddy Mukku</h2><p>Certified Professional Co-Active Coach (CPCC), Co-Active Training Institute</p></div></div>
-          <div class="picks">
-            <a href="#book" data-pick="growing my business">Business growth <svg class="go-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5" /></svg></a>
-            <a href="#book" data-pick="my career">Career <svg class="go-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5" /></svg></a>
-            <a href="#book" data-pick="my leadership">Leadership <svg class="go-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5" /></svg></a>
-          </div>
-          <p class="creds">20+ years of global experience in sales, service and leadership, across nanotechnology and semiconductor capital equipment. MBA, Warwick Business School.</p>
-        </div>
+      <section class="wrap meet" id="venkata">
+        <span class="halo"><img src="../assets/venkata.webp" alt="Venkat Reddy Mukku, in a light open-collared shirt." width="180" height="180" /></span>
+        <h1 data-letters>Coaching with <span class="glow">Venkat.</span></h1>
+        <p class="lead">One-to-one coaching with Venkat Reddy Mukku on business growth, your career and leadership. You bring what matters. Venkat listens, and asks the questions that help you find your own answer.</p>
+        <div class="actions"><a class="btn" href="#book">Ask about a session <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" /></svg></a><a class="btn ghost" href="#coaching">How coaching works</a></div>
       </section>
 
-      <section class="wrap story" id="experience">
-        <h2><span>Been there.</span> <span>Now coaching you through&nbsp;it.</span></h2>
-        <p class="lead">Here’s the experience and training behind his coaching. Choose what’s closest to you, and it starts your note to him.</p>
-        <div class="areas">
-          <article class="area">
-            <h3>Leading teams</h3>
-            <dl>
-              <dt>He has</dt><dd>20+ years of global experience in sales, service and leadership, across nanotechnology and semiconductor capital equipment. He has run worldwide service teams since 2014.</dd>
-              <dt>He can coach you on</dt><dd>how you lead, and what your team needs from you.</dd>
-              <dt>Come to him if</dt><dd class="if">Your team is spread out, stretched, or new to you, and it all seems to come back to you.</dd>
-            </dl>
-            <a class="btn line" href="#book" data-pick="leading my team">Write about leading a team</a>
-          </article>
-          <article class="area">
-            <h3>Strategy and international business</h3>
-            <dl>
-              <dt>He has</dt><dd>an MBA from Warwick Business School, in strategy and international business.</dd>
-              <dt>He can coach you on</dt><dd>growing your business, and choosing what comes first.</dd>
-              <dt>Come to him if</dt><dd class="if">The business has grown, and you can’t see the next stage clearly.</dd>
-            </dl>
-            <a class="btn line" href="#book" data-pick="growing my business">Write about growing a business</a>
-          </article>
-          <article class="area">
-            <h3>Moving from expert to leader</h3>
-            <dl>
-              <dt>He has</dt><dd>gone from design engineer to customer support, sales and service, then on to leading departments and becoming a vice president.</dd>
-              <dt>He can coach you on</dt><dd>your next step at work, and what you want it to give you.</dd>
-              <dt>Come to him if</dt><dd class="if">You’re good at the technical side, and wondering whether to lead people.</dd>
-            </dl>
-            <a class="btn line" href="#book" data-pick="moving into leadership">Write about moving up</a>
-          </article>
-          <article class="area">
-            <h3>Sales and service</h3>
-            <dl>
-              <dt>He has</dt><dd>sold specialist equipment across Europe, and led sales and service for the region.</dd>
-              <dt>He can coach you on</dt><dd>how you win customers, and how you keep them.</dd>
-              <dt>Come to him if</dt><dd class="if">You’re an expert who now has to sell, or the person who has to bring the numbers in.</dd>
-            </dl>
-            <a class="btn line" href="#book" data-pick="sales and customers">Write about sales and customers</a>
-          </article>
-          <article class="area">
-            <h3>Working across countries</h3>
-            <dl>
-              <dt>He has</dt><dd>worked in India, California and Germany, and run service teams worldwide.</dd>
-              <dt>He can coach you on</dt><dd>settling into a new role, place or culture.</dd>
-              <dt>Come to him if</dt><dd class="if">You’ve moved for work, or you’re deciding whether to.</dd>
-            </dl>
-            <a class="btn line" href="#book" data-pick="moving for a job">Write about a move for work</a>
-          </article>
-          <article class="area">
-            <h3>Coaching</h3>
-            <dl>
-              <dt>He has</dt><dd>trained and qualified as a Certified Professional Co-Active Coach (CPCC), awarded by the Co-Active Training Institute.</dd>
-              <dt>He can coach you on</dt><dd>your career, and the personal goals that matter to you.</dd>
-              <dt>Come to him if</dt><dd class="if">There’s something you want to do, and you keep putting it off.</dd>
-            </dl>
-            <a class="btn line" href="#book" data-pick="something I keep putting off">Write about a personal goal</a>
-          </article>
+      <section class="wrap versus" id="coaching">
+        <div class="head">
+          <h2>A coach, not a mentor.</h2>
+          <p class="lead">A mentor shares what worked for them. A coach helps you work out what’s right for you.</p>
         </div>
+        <article class="card dull reveal">
+          <h3>A mentor might say</h3>
+          <p class="me">Should I take the new role?</p>
+          <p class="them">I was offered one like it once, and I took it. Here’s what I’d do in your place.</p>
+        </article>
+        <article class="card byt reveal">
+          <h3>A coach might ask</h3>
+          <p class="me">Should I take the new role?</p>
+          <p class="them ask">What would saying yes to it give you?</p>
+          <p class="them ask">And what would you be saying no to?</p>
+        </article>
       </section>
 
-      <section class="wrap versus mentor" id="coaching">
-        <h2>A coach, not a mentor.</h2>
-        <p class="lead">Venkat won’t hand you his own answers. A mentor shares what worked for them. A coach helps you work out what’s right for you.</p>
-        <p class="words">“Should I take the new role?”</p>
-        <div class="two">
-          <article class="bot">
-            <h3>A mentor might say</h3>
-            <p>I was offered one like it once, and I took it. Here’s what I’d do in your place.</p>
-          </article>
-          <article class="byt">
-            <h3>A coach might ask</h3>
-            <p class="huge"><mark>What would saying yes to it give&nbsp;you?</mark></p>
-            <p>And what would you be saying no to?</p>
-          </article>
-        </div>
+      <section class="wrap bring" id="focus">
+        <h2>What would you bring?</h2>
+        <ul>
+          <li><a href="#book" data-start="I’d like to talk about growing my business. "><b>Business growth</b><span>Get clear on strategy, priorities and the next stage.</span></a></li>
+          <li><a href="#book" data-start="I’d like to talk about my career. "><b>Your career</b><span>Work out your next step, and find the confidence to take it.</span></a></li>
+          <li><a href="#book" data-start="I’d like to talk about leadership. "><b>Leadership</b><span>Lead with intention and bring out the best in people.</span></a></li>
+        </ul>
       </section>
 
-      <section class="wrap story about" id="about">
-        <h2>Who you’d be talking to.</h2>
-        <div>
-          <p class="lead">Venkat himself, one-to-one. He trained as an engineer, moved into customer support, sales and service, and went on to lead service teams worldwide.</p>
-          <p>He is a person, not part of the app. You don’t need the BYT app, or an Android phone, to work with him.</p>
-          <p><a href="https://www.linkedin.com/in/venkata-reddy-mukku-5403246/" target="_blank" rel="noopener">See his full career on LinkedIn</a></p>
-        </div>
-      </section>
-
-      <section class="wrap story" id="next">
-        <h2>What happens next.</h2>
-        <ol class="next">
-          <li><h3>You write</h3><p>Say what you’d like to work on. A sentence or two is plenty.</p></li>
-          <li><h3>He replies</h3><p>Venkat answers by email, to find a time to talk.</p></li>
-          <li><h3>You decide</h3><p>Nothing is booked until you’ve agreed it together.</p></li>
-        </ol>
+      <section class="wrap proof" aria-label="Venkat’s background">
+        <dl>
+          <div><dt>CPCC</dt><dd>Certified Professional Co-Active Coach, awarded by the Co-Active Training Institute</dd></div>
+          <div><dt>20+ years</dt><dd>of global experience in sales, service and leadership, across nanotechnology and semiconductor capital equipment</dd></div>
+          <div><dt>MBA</dt><dd>Strategy and International Business, Warwick Business School</dd></div>
+        </dl>
+        <a class="link" href="https://www.linkedin.com/in/venkata-reddy-mukku-5403246/" target="_blank" rel="noopener">See Venkat on LinkedIn</a>
       </section>
 
       <section class="wrap faq" id="questions">
-        <h2>Before you write.</h2>
-        <div>
-          <details><summary>What does it cost, and how long is a session?</summary><p>The price and session length aren’t listed here yet. Ask in your note, along with whether you’d meet online or in person. Asking doesn’t commit you to anything.</p></details>
-          <details><summary>Do I need to work in the same field as him?</summary><p>A coach asks about your work rather than telling you how to do it. If you’re not sure it’s a fit, say what you do and ask him.</p></details>
-          <details><summary>Is coaching the same as therapy?</summary><p>No. Coaching looks at what you want and what you’ll do about it. It isn’t therapy or medical care. If you’re struggling or feel unsafe, please contact a professional or your local emergency services. In the UK, call <a href="tel:999">999</a>, or Samaritans on <a href="tel:116123">116&nbsp;123</a>, day or night.</p></details>
+        <div class="hold"><h2>Before you write.</h2></div>
+        <div class="reveal">
+          <details open><summary>What happens after I ask?</summary><p>Venkat replies by email to arrange a time. Nothing is booked until you’ve agreed it together.</p></details>
+          <details><summary>What does a session cost?</summary><p>Prices aren’t on this site, so ask in your message, along with how long a session is and whether you’d meet online or in person. Asking doesn’t commit you to anything.</p></details>
+          <details><summary>Do I need the BYT app?</summary><p>No, and it doesn’t matter which phone you have.</p></details>
+          <details><summary>Is coaching the same as therapy?</summary><p>No. Coaching looks at what you want and what you’ll do about it. It isn’t therapy or medical care. If you’re struggling or feel unsafe, please contact a professional or your local emergency services. In the UK you can call 999, or Samaritans on 116 123.</p></details>
         </div>
       </section>
 
-      <section class="write" id="book">
-        <div class="wrap">
-          <div>
-            <h2>Write to Venkat.</h2>
-            <p class="lead js-only">Your note goes straight to him, by email.</p>
-            <p class="lead no-script">Email him at <a href="mailto:venkatareddy.mukku@gmail.com?subject=Coaching">venkatareddy.mukku@gmail.com</a> and say what you’d like to work on.</p>
-          </div>
-          <form id="note-form" method="dialog">
-            <label for="who">Your name</label>
-            <input id="who" name="who" autocomplete="name" maxlength="80" required />
-            <label for="help">What would you like to work on?</label>
-            <p class="hint" id="help-hint">A sentence or two is plenty, and questions are welcome.</p>
-            <p class="from-home" id="from-home" role="status" hidden>These are your words from the home page. Change or delete anything you like.</p>
-            <textarea id="help" name="help" rows="6" maxlength="1200" aria-describedby="help-hint" required></textarea>
-            <div class="mail-do">
-              <button class="btn" type="submit">Open in email app</button>
-              <a class="btn line gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=venkatareddy.mukku%40gmail.com&amp;su=Coaching" target="_blank" rel="noopener">Open in Gmail</a>
-              <button class="btn line" type="button" data-copy="message">Copy note</button>
-              <button class="btn line" type="button" data-copy="address">Copy address</button>
-            </div>
-            <p class="note" id="form-note" role="status">Nothing is sent until you press send, and this website doesn’t keep what you write.</p>
-            <p class="note gmail-note">Gmail opens with only the address and subject, so copy your note first.</p>
-            <p class="note">In crisis? In the UK, call <a href="tel:999">999</a>, or Samaritans on <a href="tel:116123">116&nbsp;123</a>, day or night.</p>
-          </form>
-        </div>
+      <section class="wrap write" aria-labelledby="ask">
+        <form class="book" id="book" method="dialog">
+          <h2 id="ask">What would you like to work on?</h2>
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" maxlength="80" required />
+          <label for="help">Your message</label>
+          <p class="note" id="help-hint">A sentence or two is plenty, and questions are welcome.</p>
+          <textarea id="help" name="help" rows="4" maxlength="1200" aria-describedby="help-hint" required></textarea>
+          <button class="btn" type="submit">Ask Venkat <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" /></svg></button>
+          <p class="note" id="book-note" role="status">Your message opens in your email app, ready to send. Venkat replies by email to arrange a time.</p>
+          <button class="plain" type="button" id="copy" hidden>Copy the message instead</button>
+          <p class="note">Or write to <a class="link" href="mailto:venkatareddy.mukku@gmail.com?subject=Coaching%20session">venkatareddy.mukku@gmail.com</a></p>
+        </form>
       </section>
     </main>
 
     <footer>
-      <div class="wrap">
-        <p>© 2026 Build Your Tomorrow</p>
-        <nav aria-label="Footer"><a href="../#app">The app</a><a href="../privacy/">Privacy policy</a><a href="../delete-account/">Delete account</a></nav>
-      </div>
+      <span>© 2026 Build Your Tomorrow <button type="button" class="still" id="still" hidden>Pause motion</button></span>
+      <nav aria-label="Footer"><a href="../">The BYT app</a><a href="../privacy/">Privacy</a><a href="mailto:venkatareddy.mukku@gmail.com?subject=Coaching%20session">Email Venkat</a></nav>
     </footer>
-    <nav class="bar away" id="bar" aria-label="Write to Venkat"><a class="btn" href="#book">Write to Venkat</a></nav>
-    <script src="../assets/site.js?v=c2107ebe" onerror="document.documentElement.classList.remove('js')"></script>
+    <script src="../assets/site.js?v=73d523eb" onerror="document.documentElement.classList.remove('js')"></script>
   </body>
 </html>
